@@ -15,6 +15,9 @@ public class AsyncConfiguration {
     @Bean
     public Executor asyncExecutor(){
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(10);
+        executor.setMaxPoolSize(50);
+        executor.initialize();
         return executor;
     }
 }
